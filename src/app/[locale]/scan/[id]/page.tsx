@@ -216,7 +216,6 @@ const ScanPage = () => {
           getScanErrorMessage(code, apiError?.error?.message)
         );
         setShowTimeoutPopup(true);
-        resetScanner();
       }
     } finally {
       hidePageLoading();
