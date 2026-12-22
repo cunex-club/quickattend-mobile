@@ -43,6 +43,7 @@
     "invalidQR": "Invalid QR code.<br/>Please check and try again.",
     "systemError": "System error.<br/>Please try again.",
     "eventNotFoundError": "This event could not be found.",
+    "eventNotActiveError": "This event has not started or has already ended.<br/>Scanning is only available during the event.",
     "scannerNoPermissionError": "You don't have permission to scan for this event.",
     "serverErrorWithDetail": "Something went wrong:<br/>{message}",
     "OWNER": "Owner",
