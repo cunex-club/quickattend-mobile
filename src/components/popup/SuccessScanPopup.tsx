@@ -4,6 +4,7 @@ import QuickAttendButton from "../QuickAttendButton";
 import { useLocale, useTranslations } from "next-intl";
 import { UserInformationQRCode } from "@/service/participant";
 import { formatDateToTime, toTitleCaseExceptOf } from "@/utils/function";
+import { BASE_PATH } from "@/utils/const";
 import Image from "next/image";
 
 interface SuccessScanPopupProps {
@@ -50,7 +51,7 @@ function SuccessScanPopup({
       <Image
         width={120}
         height={150}
-        src={"/scan_placeholder.png"}
+        src={`${BASE_PATH}/scan_placeholder.png`}
         alt="Scan Placeholder"
         className="mx-auto mb-4"
       />
