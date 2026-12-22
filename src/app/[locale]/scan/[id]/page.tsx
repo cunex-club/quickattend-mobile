@@ -25,6 +25,9 @@ import {
   UserInformationQRCode,
 } from "@/service/participant";
 
+const LOCATION_TIMEOUT_MS = 5000;
+const SAME_QR_HOLD_MS = 3000;
+
 const ScanPage = () => {
   const { id } = useParams();
   const router = useRouter();
@@ -35,6 +38,7 @@ const ScanPage = () => {
   const messageTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastScannedTextRef = useRef<string | null>(null);
+  const lastScannedHoldUntilRef = useRef(0);
   const onScanRef = useRef<(text: string) => void>(() => {});
 
   const { userToken } = useUser();
@@ -60,6 +64,7 @@ const ScanPage = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [selectedDeviceIndex, setSelectedDeviceIndex] = useState(-1);
+  const [cameraError, setCameraError] = useState(false);
 
   const activeDeviceId =
     selectedDeviceIndex >= 0
@@ -128,14 +133,36 @@ const ScanPage = () => {
   };
 
   const getCurrentLocation = () =>
-    new Promise<{ lat: number; lng: number }>((resolve, reject) => {
+    new Promise<{ lat: number; lng: number }>(resolve => {
+      const fallback = { lat: 0, lng: 0 };
+
+      if (!navigator.geolocation) {
+        resolve(fallback);
+        return;
+      }
+
+      const timer = setTimeout(() => resolve(fallback), LOCATION_TIMEOUT_MS);
       navigator.geolocation.getCurrentPosition(
-        position =>
+        position => {
+          clearTimeout(timer);
           resolve({
             lat: position.coords.latitude,
             lng: position.coords.longitude,
-          }),
-        error => reject(error)
+          });
+        },
+        error => {
+          clearTimeout(timer);
+          console.warn(
+            "Location unavailable, scanning without it:",
+            error.code
+          );
+          resolve(fallback);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: LOCATION_TIMEOUT_MS,
+          maximumAge: 30000,
+        }
       );
     });
 
@@ -192,17 +219,16 @@ const ScanPage = () => {
           getScanErrorMessage(code, apiError?.error?.message)
         );
         setShowTimeoutPopup(true);
-        resetScanner();
       }
     } finally {
       hidePageLoading();
     }
   };
 
-  const resetScanner = () => {
+  const resetScanner = (holdLastQrMs = 0) => {
     setTimeout(() => {
       scanLockRef.current = false;
-      lastScannedTextRef.current = null;
+      lastScannedHoldUntilRef.current = Date.now() + holdLastQrMs;
       setIsPaused(false);
     }, 300);
   };
@@ -221,18 +247,38 @@ const ScanPage = () => {
         deviceId: activeDeviceId,
         delayBetweenScanSuccess: 1000,
         onDecode: ({ text }) => {
-          if (lastScannedTextRef.current === text) return;
+          if (
+            lastScannedTextRef.current === text &&
+            Date.now() < lastScannedHoldUntilRef.current
+          ) {
+            lastScannedHoldUntilRef.current = Math.max(
+              lastScannedHoldUntilRef.current,
+              Date.now() + SAME_QR_HOLD_MS
+            );
+            return;
+          }
           lastScannedTextRef.current = text;
+          lastScannedHoldUntilRef.current = Infinity;
           onScanRef.current(text);
         },
         onError: () => console.error("Scanner error"),
       })
-      .then(() => {
-        if (activeDeviceId !== undefined || cancelled) return;
-        return ZXingScanner.listVideoInputDevices().then(list => {
-          if (!cancelled) setDevices(list);
-        });
-      })
+      .then(
+        () => {
+          if (cancelled) return;
+          setCameraError(false);
+          if (activeDeviceId !== undefined) return;
+          return ZXingScanner.listVideoInputDevices().then(list => {
+            if (!cancelled) setDevices(list);
+          });
+        },
+        (err: Error) => {
+          if (cancelled) return;
+          console.error("Camera start failed:", err?.name);
+          setCameraError(true);
+          setDevices([]);
+        }
+      )
       .catch(() => {
         if (!cancelled) setDevices([]);
       });
@@ -254,7 +300,17 @@ const ScanPage = () => {
       try {
         await updateParticipantCommentQRCode(oneTimeCode, userToken, note);
       } catch (err) {
-        console.error("Update comment failed:", err);
+        const apiError = err as { error?: { code?: string } };
+        const errorCode = apiError?.error?.code;
+        console.error("Update comment failed:", errorCode);
+
+        if (errorCode !== "CONFLICT") {
+          hidePageLoading();
+          showMessage(tScan("commentFailed"));
+          return;
+        }
+
+        showMessage(tScan("commentAlreadySaved"));
       }
     }
 
@@ -262,7 +318,7 @@ const ScanPage = () => {
     setOneTimeCode("");
     hidePageLoading();
     setShowResultScanPopup(false);
-    resetScanner();
+    resetScanner(SAME_QR_HOLD_MS);
   };
 
   return (
@@ -278,6 +334,14 @@ const ScanPage = () => {
               playsInline
               muted
             />
+
+            {cameraError && (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-neutral-white px-6">
+                <p className="body-small-primary text-neutral-600 text-center whitespace-pre-line">
+                  {tScan("cameraError")}
+                </p>
+              </div>
+            )}
 
             {/* Custom Corner Borders */}
             <div className="absolute inset-0 pointer-events-none z-10">
@@ -426,7 +490,7 @@ const ScanPage = () => {
         ) : null)}
 
       {showMessagePopup && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-2 rounded-full shadow-lg animate-fade-in-out text-center z-50">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-2 rounded-full shadow-lg animate-fade-in-out text-center z-110">
           <p className="label-large-primary translate-y-1">{message}</p>
         </div>
       )}

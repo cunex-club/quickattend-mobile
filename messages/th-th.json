@@ -45,6 +45,9 @@
     "eventNotFoundError": "ไม่พบกิจกรรมนี้",
     "scannerNoPermissionError": "คุณไม่มีสิทธิ์สแกนสำหรับกิจกรรมนี้",
     "serverErrorWithDetail": "เกิดข้อผิดพลาด:<br/>{message}",
+    "commentFailed": "บันทึกหมายเหตุไม่สำเร็จ กรุณาลองใหม่",
+    "commentAlreadySaved": "บันทึกหมายเหตุไว้แล้วก่อนหน้านี้",
+    "cameraError": "เปิดกล้องไม่ได้\nกรุณาอนุญาตให้ใช้กล้อง หรือกดปุ่มลิงก์ด้านล่างเพื่อคัดลอกลิงก์กิจกรรม แล้วเปิดใน Safari หรือ Chrome เพื่อสแกน",
     "OWNER": "Owner",
     "MANAGER": "Manager",
     "STAFF": "Staff"
