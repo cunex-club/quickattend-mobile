@@ -26,6 +26,7 @@ import {
 } from "@/service/participant";
 
 const LOCATION_TIMEOUT_MS = 5000;
+const SAME_QR_HOLD_MS = 3000;
 
 const ScanPage = () => {
   const { id } = useParams();
@@ -37,6 +38,7 @@ const ScanPage = () => {
   const messageTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastScannedTextRef = useRef<string | null>(null);
+  const lastScannedHoldUntilRef = useRef(0);
   const onScanRef = useRef<(text: string) => void>(() => {});
 
   const { userToken } = useUser();
@@ -223,10 +225,10 @@ const ScanPage = () => {
     }
   };
 
-  const resetScanner = () => {
+  const resetScanner = (holdLastQrMs = 0) => {
     setTimeout(() => {
       scanLockRef.current = false;
-      lastScannedTextRef.current = null;
+      lastScannedHoldUntilRef.current = Date.now() + holdLastQrMs;
       setIsPaused(false);
     }, 300);
   };
@@ -245,8 +247,18 @@ const ScanPage = () => {
         deviceId: activeDeviceId,
         delayBetweenScanSuccess: 1000,
         onDecode: ({ text }) => {
-          if (lastScannedTextRef.current === text) return;
+          if (
+            lastScannedTextRef.current === text &&
+            Date.now() < lastScannedHoldUntilRef.current
+          ) {
+            lastScannedHoldUntilRef.current = Math.max(
+              lastScannedHoldUntilRef.current,
+              Date.now() + SAME_QR_HOLD_MS
+            );
+            return;
+          }
           lastScannedTextRef.current = text;
+          lastScannedHoldUntilRef.current = Infinity;
           onScanRef.current(text);
         },
         onError: () => console.error("Scanner error"),
@@ -306,7 +318,7 @@ const ScanPage = () => {
     setOneTimeCode("");
     hidePageLoading();
     setShowResultScanPopup(false);
-    resetScanner();
+    resetScanner(SAME_QR_HOLD_MS);
   };
 
   return (
