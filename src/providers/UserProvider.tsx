@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { APP_ENV } from "@/utils/env";
 import { getUserProfile } from "@/service/auth";
+import { getStoredToken, saveStoredToken } from "@/utils/session";
 
 export interface User {
   id: string;
@@ -39,11 +40,11 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
   const setUserToken = (token: string) => {
     setToken(token);
-    localStorage.setItem("cunex_jwt_token", token);
+    saveStoredToken(token);
   };
 
   useEffect(() => {
-    const savedToken = localStorage.getItem("cunex_jwt_token");
+    const savedToken = getStoredToken();
 
     if (savedToken) {
       setToken(savedToken);

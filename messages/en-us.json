@@ -57,6 +57,10 @@
     "home": "Home",
     "discovery": "Explore Events"
   },
+  "landing": {
+    "loginFailedTitle": "เข้าสู่ระบบไม่สำเร็จ / Sign-in failed",
+    "loginFailedMessage": "กรุณาปิดหน้านี้แล้วเปิด QuickAttend ใหม่จากแอป CU NEX\nPlease close this page and reopen QuickAttend from the CU NEX app."
+  },
   "common": {
     "confirm": "Confirm",
     "cancel": "Cancel",
