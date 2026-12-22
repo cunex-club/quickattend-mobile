@@ -1,5 +1,7 @@
 import Axios from "@/utils/axios";
 
+const SCAN_TIMEOUT_MS = 50000;
+
 export type CheckInStatus = "success" | "duplicate";
 
 export interface UserInformationQRCode {
@@ -43,6 +45,7 @@ export async function getParticipantInformationQRCode(
       headers: {
         Authorization: `Bearer ${token}`,
       },
+      timeout: SCAN_TIMEOUT_MS,
     }
   );
 
