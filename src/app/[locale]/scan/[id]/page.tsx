@@ -25,6 +25,8 @@ import {
   UserInformationQRCode,
 } from "@/service/participant";
 
+const LOCATION_TIMEOUT_MS = 5000;
+
 const ScanPage = () => {
   const { id } = useParams();
   const router = useRouter();
@@ -128,14 +130,36 @@ const ScanPage = () => {
   };
 
   const getCurrentLocation = () =>
-    new Promise<{ lat: number; lng: number }>((resolve, reject) => {
+    new Promise<{ lat: number; lng: number }>(resolve => {
+      const fallback = { lat: 0, lng: 0 };
+
+      if (!navigator.geolocation) {
+        resolve(fallback);
+        return;
+      }
+
+      const timer = setTimeout(() => resolve(fallback), LOCATION_TIMEOUT_MS);
       navigator.geolocation.getCurrentPosition(
-        position =>
+        position => {
+          clearTimeout(timer);
           resolve({
             lat: position.coords.latitude,
             lng: position.coords.longitude,
-          }),
-        error => reject(error)
+          });
+        },
+        error => {
+          clearTimeout(timer);
+          console.warn(
+            "Location unavailable, scanning without it:",
+            error.code
+          );
+          resolve(fallback);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: LOCATION_TIMEOUT_MS,
+          maximumAge: 30000,
+        }
       );
     });
 
