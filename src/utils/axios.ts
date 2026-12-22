@@ -32,7 +32,17 @@ Axios.interceptors.response.use(
       window.location.replace(`${BASE_PATH}/landing`);
     }
 
-    return Promise.reject(error?.response?.data ?? error);
+    if (error?.response) {
+      return Promise.reject(
+        error.response.data ?? { status: error.response.status }
+      );
+    }
+
+    return Promise.reject({
+      name: error?.name,
+      code: error?.code,
+      message: error?.message,
+    });
   }
 );
 
