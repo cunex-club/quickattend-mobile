@@ -288,7 +288,17 @@ const ScanPage = () => {
       try {
         await updateParticipantCommentQRCode(oneTimeCode, userToken, note);
       } catch (err) {
-        console.error("Update comment failed:", err);
+        const apiError = err as { error?: { code?: string } };
+        const errorCode = apiError?.error?.code;
+        console.error("Update comment failed:", errorCode);
+
+        if (errorCode !== "CONFLICT") {
+          hidePageLoading();
+          showMessage(tScan("commentFailed"));
+          return;
+        }
+
+        showMessage(tScan("commentAlreadySaved"));
       }
     }
 
@@ -468,7 +478,7 @@ const ScanPage = () => {
         ) : null)}
 
       {showMessagePopup && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-2 rounded-full shadow-lg animate-fade-in-out text-center z-50">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-2 rounded-full shadow-lg animate-fade-in-out text-center z-110">
           <p className="label-large-primary translate-y-1">{message}</p>
         </div>
       )}
