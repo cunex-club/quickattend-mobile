@@ -1,3 +1,25 @@
+# [1.0.0-dev.18](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.17...v1.0.0-dev.18) (2026-12-22)
+
+
+### Bug Fixes
+
+* allow 50s for QR scan requests ([da1401b](https://github.com/cunex-club/quickattend-mobile/commit/da1401bbb19fa8698a65a0cfd2a5c4a0c6a7c09b))
+* clear stale session before login and on 401 ([57a0ddc](https://github.com/cunex-club/quickattend-mobile/commit/57a0ddc034e00a34c5d3a711f35c40b6363c2508))
+* keep note popup open when saving the note fails ([e9987dc](https://github.com/cunex-club/quickattend-mobile/commit/e9987dc0f91341c12b17a25812b89ae98d85fe5a))
+* keep scanner looping in production builds ([9ebd40f](https://github.com/cunex-club/quickattend-mobile/commit/9ebd40f26f6a01372323692587d8fe12a6adc16e))
+* keep scanner paused while scan error popup is open ([a7d9cab](https://github.com/cunex-club/quickattend-mobile/commit/a7d9cabf259674f6685f81c54fcd0ca2952958f8))
+* raw axios errors ([0511bea](https://github.com/cunex-club/quickattend-mobile/commit/0511beaec5662912a2eaa592d72fdc51bf0abd38))
+* redirect /lle root to landing ([1cd2bf1](https://github.com/cunex-club/quickattend-mobile/commit/1cd2bf12d6749f0ed20facadeec23c095d0d54e7))
+* scan without location after 5s or on denial ([38650d2](https://github.com/cunex-club/quickattend-mobile/commit/38650d2ff6a1e4339a1b3639f1e9ba16e433722b))
+* show sign-in error in landing page ([10cef1e](https://github.com/cunex-club/quickattend-mobile/commit/10cef1ef76b2cd69b197461ab54b2aa4a5b19def))
+* stop rescanning the same QR after closing the result popup ([80fdc7f](https://github.com/cunex-club/quickattend-mobile/commit/80fdc7fe5d8b0dc428c414c13126c76de1195f28))
+* url encode the QR code in scan requests ([6c9749f](https://github.com/cunex-club/quickattend-mobile/commit/6c9749f9a44847ca3d6630f837070e3ff22fdbf1))
+
+
+### Features
+
+* show a message for EVENT_NOT_ACTIVE scan errors ([ac959bb](https://github.com/cunex-club/quickattend-mobile/commit/ac959bb927c3ee31b216a53b2f8e88cdcf3bf162))
+
 # [1.0.0-dev.17](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.16...v1.0.0-dev.17) (2026-08-23)
 
 
