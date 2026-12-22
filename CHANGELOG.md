@@ -1,3 +1,10 @@
+# [1.0.0-dev.20](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.19...v1.0.0-dev.20) (2026-12-22)
+
+
+### Bug Fixes
+
+* scan placeholder image with base path ([daaffb4](https://github.com/cunex-club/quickattend-mobile/commit/daaffb41f4f6f8eece5c7b46a58e6bc5e540a018))
+
 # [1.0.0-dev.19](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.18...v1.0.0-dev.19) (2026-12-22)
 
 
