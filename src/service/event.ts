@@ -29,17 +29,21 @@ interface EventsResponse {
   meta: PaginationMeta | null;
 }
 
+export type EventSort = "newest" | "oldest";
+
 export async function getEvents(
   token: string,
   isMyEventSection: boolean | undefined,
   page: number = 0,
-  pageSize: number = 8
+  pageSize: number = 8,
+  sort?: EventSort
 ): Promise<{ events: Event[]; meta: PaginationMeta | null }> {
+  const sortQuery = sort ? `&sort=${sort}` : "";
   const path =
     isMyEventSection == undefined
       ? `/events?page=${page}&pageSize=${pageSize}`
       : isMyEventSection == false
-        ? `/events?page=${page}&myevents=${isMyEventSection}&pageSize=${pageSize}`
+        ? `/events?page=${page}&myevents=${isMyEventSection}&pageSize=${pageSize}${sortQuery}`
         : `/events?myevents=${isMyEventSection}`;
   const response = await Axios.get<EventsResponse>(path, {
     headers: {

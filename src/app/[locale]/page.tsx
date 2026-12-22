@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import MyEventCard from "@/components/card/MyEventCard";
 import QuickAttendButton from "@/components/QuickAttendButton";
 import PastEventCard from "@/components/card/PastEventCard";
@@ -66,7 +66,8 @@ export default function Home() {
           userToken,
           false,
           currentPastEventsPageNumber - 1,
-          EVENTS_PER_PAGE
+          EVENTS_PER_PAGE,
+          sortOption === 1 ? "oldest" : "newest"
         );
 
         const dedupedEvents = Array.from(
@@ -87,22 +88,7 @@ export default function Home() {
     };
 
     if (userToken) fetchPastEvents();
-  }, [userToken, currentPastEventsPageNumber]);
-
-  // When there's a change in sort option
-  const sortedPastEvents = useMemo(() => {
-    if (sortOption === 1) {
-      return [...pastEvents].sort(
-        (a, b) =>
-          new Date(a.start_time).getTime() - new Date(b.start_time).getTime()
-      );
-    }
-
-    return [...pastEvents].sort(
-      (a, b) =>
-        new Date(b.start_time).getTime() - new Date(a.start_time).getTime()
-    );
-  }, [pastEvents, sortOption]);
+  }, [userToken, currentPastEventsPageNumber, sortOption]);
 
   const maxPageNumber = pastEventsPaginationMeta
     ? Math.max(
@@ -252,6 +238,7 @@ export default function Home() {
                         e.stopPropagation();
                         e.preventDefault();
                         setSortOption(0);
+                        setCurrentPastEventsPageNumber(1);
                         setOpenSortDropdown(false);
                       }}
                     >
@@ -263,6 +250,7 @@ export default function Home() {
                         e.stopPropagation();
                         e.preventDefault();
                         setSortOption(1);
+                        setCurrentPastEventsPageNumber(1);
                         setOpenSortDropdown(false);
                       }}
                     >
@@ -275,8 +263,8 @@ export default function Home() {
 
             {/* Events */}
             <div className="flex flex-col gap-4">
-              {sortedPastEvents.length > 0 ? (
-                sortedPastEvents.map(event => (
+              {pastEvents.length > 0 ? (
+                pastEvents.map(event => (
                   <PastEventCard
                     key={event.id}
                     id={event.id}
