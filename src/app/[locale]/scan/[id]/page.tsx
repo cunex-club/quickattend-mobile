@@ -174,6 +174,8 @@ const ScanPage = () => {
         return tScan("scannerNoPermissionError");
       case "EVENT_NOT_FOUND":
         return tScan("eventNotFoundError");
+      case "EVENT_NOT_ACTIVE":
+        return tScan("eventNotActiveError");
     }
 
     if (backendMessage) {
