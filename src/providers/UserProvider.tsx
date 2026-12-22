@@ -9,7 +9,11 @@ import React, {
 } from "react";
 import { APP_ENV } from "@/utils/env";
 import { getUserProfile } from "@/service/auth";
-import { getStoredToken, saveStoredToken } from "@/utils/session";
+import {
+  clearStoredToken,
+  getStoredToken,
+  saveStoredToken,
+} from "@/utils/session";
 
 export interface User {
   id: string;
@@ -29,6 +33,7 @@ interface UserContextType {
   setUser: (user: User | null) => void;
   setUserLoading: (loading: boolean) => void;
   setUserToken: (token: string) => void;
+  clearUserSession: () => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -41,6 +46,12 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const setUserToken = (token: string) => {
     setToken(token);
     saveStoredToken(token);
+  };
+
+  const clearUserSession = () => {
+    setToken("");
+    setUser(null);
+    clearStoredToken();
   };
 
   useEffect(() => {
@@ -85,6 +96,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
         setUserLoading,
         userToken,
         setUserToken,
+        clearUserSession,
       }}
     >
       {children}

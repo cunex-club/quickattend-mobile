@@ -42,7 +42,7 @@ const LoginFailed = () => {
 const Landing = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { setUser, setUserToken } = useUser();
+  const { setUser, setUserToken, clearUserSession } = useUser();
   const [status, setStatus] = useState<"loading" | "failed">("loading");
   const handledTokenRef = useRef<string | null>(null);
 
@@ -79,6 +79,8 @@ const Landing = () => {
       return;
     }
 
+    clearUserSession();
+
     const login = async () => {
       try {
         const accessToken = await loginWithLLEToken(token);
@@ -92,13 +94,21 @@ const Landing = () => {
           "LLE login failed:",
           apiError?.error?.code ?? apiError?.message
         );
-        setUser(null);
+        clearUserSession();
         setStatus("failed");
       }
     };
 
     login();
-  }, [tokenQuery, langQuery, locale, router, setUser, setUserToken]);
+  }, [
+    tokenQuery,
+    langQuery,
+    locale,
+    router,
+    setUser,
+    setUserToken,
+    clearUserSession,
+  ]);
 
   if (status === "failed") {
     return <LoginFailed />;
