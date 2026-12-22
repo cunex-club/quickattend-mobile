@@ -62,6 +62,7 @@ const ScanPage = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [selectedDeviceIndex, setSelectedDeviceIndex] = useState(-1);
+  const [cameraError, setCameraError] = useState(false);
 
   const activeDeviceId =
     selectedDeviceIndex >= 0
@@ -250,12 +251,22 @@ const ScanPage = () => {
         },
         onError: () => console.error("Scanner error"),
       })
-      .then(() => {
-        if (activeDeviceId !== undefined || cancelled) return;
-        return ZXingScanner.listVideoInputDevices().then(list => {
-          if (!cancelled) setDevices(list);
-        });
-      })
+      .then(
+        () => {
+          if (cancelled) return;
+          setCameraError(false);
+          if (activeDeviceId !== undefined) return;
+          return ZXingScanner.listVideoInputDevices().then(list => {
+            if (!cancelled) setDevices(list);
+          });
+        },
+        (err: Error) => {
+          if (cancelled) return;
+          console.error("Camera start failed:", err?.name);
+          setCameraError(true);
+          setDevices([]);
+        }
+      )
       .catch(() => {
         if (!cancelled) setDevices([]);
       });
@@ -301,6 +312,14 @@ const ScanPage = () => {
               playsInline
               muted
             />
+
+            {cameraError && (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-neutral-white px-6">
+                <p className="body-small-primary text-neutral-600 text-center whitespace-pre-line">
+                  {tScan("cameraError")}
+                </p>
+              </div>
+            )}
 
             {/* Custom Corner Borders */}
             <div className="absolute inset-0 pointer-events-none z-10">

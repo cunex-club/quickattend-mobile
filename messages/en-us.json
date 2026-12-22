@@ -45,6 +45,7 @@
     "eventNotFoundError": "This event could not be found.",
     "scannerNoPermissionError": "You don't have permission to scan for this event.",
     "serverErrorWithDetail": "Something went wrong:<br/>{message}",
+    "cameraError": "Unable to open the camera\nPlease allow camera access, or tap the link button below to copy the event link and open it in Safari or Chrome to scan",
     "OWNER": "Owner",
     "MANAGER": "Manager",
     "STAFF": "Staff"
