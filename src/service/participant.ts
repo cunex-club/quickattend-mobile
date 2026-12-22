@@ -33,7 +33,7 @@ export async function getParticipantInformationQRCode(
   scanned_location_long: number
 ): Promise<{ status: number; data: UserInformationQRCode }> {
   const response = await Axios.post<ParticipantInformationQRCodeProps>(
-    `/participant/${qrcode}`,
+    `/participant/${encodeURIComponent(qrcode)}`,
     {
       event_id: eventId,
       scanned_location_lat,
