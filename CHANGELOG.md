@@ -1,3 +1,11 @@
+# [1.0.0-dev.19](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.18...v1.0.0-dev.19) (2026-12-22)
+
+
+### Bug Fixes
+
+* sort past events on the server across all pages ([ff7670f](https://github.com/cunex-club/quickattend-mobile/commit/ff7670f77c1de24959a60b1ff3b35c15b2a2ed93))
+* time suffix based on locale ([2ab4374](https://github.com/cunex-club/quickattend-mobile/commit/2ab4374bc139c5d1e35980e26fba615be309982a))
+
 # [1.0.0-dev.18](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.17...v1.0.0-dev.18) (2026-12-22)
 
 
