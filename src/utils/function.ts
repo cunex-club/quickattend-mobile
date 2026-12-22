@@ -49,7 +49,7 @@ export function formatEventDateTime(
   const startTime = formatDateToTime(start);
   const endTime = formatDateToTime(end);
 
-  const timeSuffix = locale === "th-TH" ? " น." : "";
+  const timeSuffix = locale.toLowerCase().startsWith("th") ? " น." : "";
 
   const timeRange = `${startTime} - ${endTime}${timeSuffix}`;
 
