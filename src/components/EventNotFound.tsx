@@ -7,7 +7,7 @@ const EventNotFound = () => {
   const locale = useLocale();
   const router = useRouter();
   return (
-    <div className="w-full h-fit flex flex-col px-8 pt-8 pb-12 gap-4 justify-center items-center">
+    <div className="w-full flex-1 flex flex-col px-8 pt-8 pb-12 gap-4 justify-center items-center">
       {/* Title */}
       <p className="text-xl text-center headline-large-primary">
         {tCommon("eventNotFound")}
