@@ -29,7 +29,7 @@ export default function QuickAttendButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`flex items-center justify-center gap-1 rounded-2xl px-3 py-1 border cursor-pointer disabled:cursor-default label-large-primary ${baseColor} ${layout} ${className}`}
+      className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-3 py-1 border cursor-pointer disabled:cursor-default label-large-primary ${baseColor} ${layout} ${className}`}
     >
       {children}
     </button>
