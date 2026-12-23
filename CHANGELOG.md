@@ -1,3 +1,10 @@
+# [1.0.0-dev.21](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.20...v1.0.0-dev.21) (2026-12-23)
+
+
+### Bug Fixes
+
+* pin footer to bottom and keep button labels on one line ([f17f4e0](https://github.com/cunex-club/quickattend-mobile/commit/f17f4e0fad685fe22684f49a613730ee0eea0fb0))
+
 # [1.0.0-dev.20](https://github.com/cunex-club/quickattend-mobile/compare/v1.0.0-dev.19...v1.0.0-dev.20) (2026-12-22)
 
 
