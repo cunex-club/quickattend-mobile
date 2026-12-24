@@ -6,11 +6,10 @@ import {
   WatchLater,
 } from "@mui/icons-material";
 import QuickAttendButton from "../QuickAttendButton";
+import ScanProfileImage from "./ScanProfileImage";
 import { useLocale, useTranslations } from "next-intl";
 import { UserInformationQRCode } from "@/service/participant";
 import { formatDateToTime, toTitleCaseExceptOf } from "@/utils/function";
-import { BASE_PATH } from "@/utils/const";
-import Image from "next/image";
 
 interface RegisteredScanPopupProps {
   scannedUser: UserInformationQRCode;
@@ -56,13 +55,7 @@ function RegisteredScanPopup({
       </div>
 
       {/* Image */}
-      <Image
-        width={120}
-        height={150}
-        src={`${BASE_PATH}/scan_placeholder.png`}
-        alt="Scan Placeholder"
-        className="mx-auto mb-4"
-      />
+      <ScanProfileImage src={scannedUser.profile_image_url} />
 
       {/* Content */}
       <div className="flex flex-col px-4 py-6">
